@@ -35,7 +35,9 @@ export default clientPromise;
 export async function getDatabase(): Promise<Db> {
   try {
     const client = await clientPromise;
-    return client.db("tMust");
+    // DB name is env-configurable (default "tMust" for backward compatibility).
+    // Set MONGODB_DB=deedar to use a dedicated database.
+    return client.db(process.env.MONGODB_DB || "tMust");
   } catch (error) {
     console.error("MongoDB connection error:", error);
     throw new Error("Failed to connect to MongoDB");
