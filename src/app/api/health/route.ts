@@ -11,7 +11,9 @@ export const GET = async () => {
     
     return NextResponse.json({
       status: "Connected to MongoDB",
-      database: "tMust",
+      // Report the ACTUAL connected database name (was hardcoded "tMust", which
+      // made this endpoint unusable for verifying which DB is live).
+      database: db.databaseName,
       ping: status,
     });
   } catch (error) {
