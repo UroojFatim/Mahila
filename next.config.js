@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Serve images straight from source (e.g. /api/inventory/images/{id}, already 200)
+    // instead of Vercel's Image Optimization, whose free quota is exhausted on this
+    // account (402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED). Keeps product images visible.
+    unoptimized: true,
     remotePatterns: [
       { protocol: "http", hostname: "localhost", pathname: "/api/inventory/images/**" },
       { protocol: "https", hostname: "mahila.com", pathname: "/api/inventory/images/**" },
