@@ -35,9 +35,11 @@ export default clientPromise;
 export async function getDatabase(): Promise<Db> {
   try {
     const client = await clientPromise;
-    // DB name is env-configurable (default "tMust" for backward compatibility).
-    // Set MONGODB_DB=deedar to use a dedicated database.
-    return client.db(process.env.MONGODB_DB || "tMust");
+    // DB name is env-configurable. Default is "deedar" (the dedicated pilot DB,
+    // a full clone of tMust on the same cluster) so the storefront + embed widget
+    // read the same DB the shops dashboard writes to, even when MONGODB_DB is
+    // not set in the deployment. Set MONGODB_DB to override.
+    return client.db(process.env.MONGODB_DB || "deedar");
   } catch (error) {
     console.error("MongoDB connection error:", error);
     throw new Error("Failed to connect to MongoDB");
